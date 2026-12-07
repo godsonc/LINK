@@ -17,12 +17,12 @@ const TOPICS = [
   {
     question: "How is my data used?",
     href: "/privacy",
-    detail: "What stays on this device, and what sign-in stores.",
+    detail: "What stays on this device, and what login stores.",
   },
   {
     question: "I need help with my account",
     href: "/login/forgot",
-    detail: "Reset a password or sign in again.",
+    detail: "Reset a password or log in again.",
   },
   {
     question: "I need help with my pathway",

@@ -34,10 +34,10 @@ export function friendlyAuthError(message: string) {
     return "That email or password is not quite right. Please try again.";
   }
   if (lower.includes("already registered")) {
-    return "An account with this email already exists. Sign in instead.";
+    return "An account with this email already exists. Log in instead.";
   }
   if (lower.includes("email rate") || lower.includes("rate limit")) {
-    return "Email sending is paused for this hour. Try again shortly, or sign in if you already created an account.";
+    return "Email sending is paused for this hour. Try again shortly, or log in if you already created an account.";
   }
   if (lower.includes("too many")) {
     return "Too many attempts. Please wait a few minutes and try again.";
@@ -46,10 +46,10 @@ export function friendlyAuthError(message: string) {
     return "This account is locked. Please try again later.";
   }
   if (lower.includes("provider") || lower.includes("oauth")) {
-    return "That sign-in method is not enabled yet on this project.";
+    return "That login method is not enabled yet on this project.";
   }
   if (lower.includes("phone") || lower.includes("sms") || lower.includes("unsupported")) {
-    return "Phone sign-in is not enabled yet on this project.";
+    return "Phone login is not enabled yet on this project.";
   }
   return message;
 }
