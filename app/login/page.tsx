@@ -29,7 +29,7 @@ function GetStarted() {
           Create account
         </PrimaryButton>
         <SecondaryButton onClick={() => router.push("/login/sign-in")}>
-          Sign in
+          Login
         </SecondaryButton>
         <button
           type="button"

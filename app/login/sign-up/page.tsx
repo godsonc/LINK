@@ -75,7 +75,7 @@ export default function SignUpPage() {
       subtitle="Let’s get started."
       footer={
         <p>
-          Already have an account? <TextLink href="/login/sign-in">Sign in</TextLink>
+          Already have an account? <TextLink href="/login/sign-in">Login</TextLink>
         </p>
       }
     >

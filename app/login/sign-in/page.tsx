@@ -62,8 +62,8 @@ function SignInForm() {
 
   return (
     <AuthCard
-      title="Sign in"
-      subtitle="Welcome back! Please sign in to continue."
+      title="Login"
+      subtitle="Welcome back! Please log in to continue."
       footer={
         <p>
           Don’t have an account? <TextLink href="/login/sign-up">Sign up</TextLink>
@@ -77,7 +77,7 @@ function SignInForm() {
             title={
               error.toLowerCase().includes("too many")
                 ? "Too many failed attempts"
-                : "Could not sign in"
+                : "Could not log in"
             }
           >
             {error}
@@ -111,7 +111,7 @@ function SignInForm() {
         <p className="text-right text-sm">
           <TextLink href="/login/forgot">Forgot password?</TextLink>
         </p>
-        <PrimaryButton disabled={busy}>{busy ? "Signing in…" : "Sign in"}</PrimaryButton>
+        <PrimaryButton disabled={busy}>{busy ? "Logging in…" : "Login"}</PrimaryButton>
         <p className="text-center text-sm text-muted">or continue with</p>
         <div className="grid grid-cols-2 gap-3">
           <SecondaryButton disabled={busy} onClick={() => oauth("google")}>

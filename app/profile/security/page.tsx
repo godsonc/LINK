@@ -92,7 +92,7 @@ export default function SecurityPage() {
         ) : (
           <p className="text-muted">
             <Link href="/login" className="font-medium text-brand">
-              Sign in
+              Login
             </Link>{" "}
             to change a password. You can also{" "}
             <Link href="/login/forgot" className="font-medium text-brand">

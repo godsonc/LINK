@@ -47,7 +47,7 @@ export default function GuestPage() {
         </SecondaryButton>
       </div>
       <p className="mt-4 text-sm">
-        Prefer to sign in? <TextLink href="/login/sign-in">Sign in</TextLink>
+        Prefer to log in? <TextLink href="/login/sign-in">Login</TextLink>
       </p>
     </AuthCard>
   );
