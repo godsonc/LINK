@@ -46,7 +46,7 @@ export function HomeActions() {
           href="/login/sign-in"
           className="mt-3 flex min-h-target w-full items-center justify-center rounded-full border border-line/30 px-6 font-medium"
         >
-          Sign in
+          Login
         </Link>
         <Link
           href="/login/guest"
