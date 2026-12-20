@@ -18,6 +18,6 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.redirect(
-    `${origin}/login/sign-in?error=${encodeURIComponent("Could not complete sign in.")}`,
+    `${origin}/login/sign-in?error=${encodeURIComponent("Could not complete login.")}`,
   );
 }

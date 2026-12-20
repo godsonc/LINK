@@ -37,7 +37,7 @@ const SECTIONS = [
   {
     href: "/profile/security",
     title: "Account & security",
-    detail: "Password, sign-in, data on this device",
+    detail: "Password, login, data on this device",
   },
   {
     href: "/profile/privacy",

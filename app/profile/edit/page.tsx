@@ -96,7 +96,7 @@ export default function EditProfilePage() {
         </label>
       </div>
       <p className="text-muted">
-        Name, phone and address help us reach you. Email comes from your sign-in.
+        Name, phone and address help us reach you. Email comes from your login.
         Photos stay on this device only.
       </p>
       <Field label="Full name" value={form.fullName} onChange={(value) => update("fullName", value)} />

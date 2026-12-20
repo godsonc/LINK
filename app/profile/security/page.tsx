@@ -104,7 +104,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="rounded-card bg-paper p-4 shadow-card text-sm">
-        <h2 className="font-semibold">Sign-in method</h2>
+        <h2 className="font-semibold">Login method</h2>
         <p className="mt-1 text-muted">
           {user?.email ? `Email and password · ${user.email}` : "No account on this device."}
         </p>
@@ -120,7 +120,7 @@ export default function SecurityPage() {
           <>
             <p className="text-sm text-muted">
               This removes your profile, bookings and pathway stored on this
-              device, then signs you out. Your email sign-in is not deleted.
+              device, then signs you out. Your email login is not deleted.
             </p>
             <button
               type="button"
