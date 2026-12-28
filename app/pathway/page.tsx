@@ -1,74 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { NEED_COPY } from "@/lib/needs";
-import { serviceById } from "@/lib/catalog";
-import { GuestBanner } from "@/components/GuestBanner";
+import { useRouter } from "next/navigation";
+import { LinkMark } from "@/components/LinkMark";
 import { useLink } from "@/lib/link-context";
 
-export default function PathwayPage() {
-  const { session } = useLink();
+export default function PathwayHubPage() {
+  const router = useRouter();
+  const { ready, session, resetResident } = useLink();
+  const hasPathway = session.pathway.length > 0;
 
-  if (!session.pathway.length) {
-    return (
-      <div className="space-y-4">
-        <GuestBanner />
-        <p className="text-muted">
-          Tell us what you need and we will suggest local options.
-        </p>
-        <Link
-          href="/who"
-          className="inline-flex min-h-target items-center rounded-full bg-brand px-5 font-semibold text-paper"
-        >
-          Find my pathway
-        </Link>
-      </div>
-    );
+  if (!ready) {
+    return <div className="min-h-target" aria-hidden />;
   }
 
   return (
-    <div className="space-y-4">
-      <GuestBanner />
-      <div>
-        <p className="text-muted">
-          Start with one step. You can come back to the others.
-        </p>
-      </div>
-      <ol className="space-y-3">
-        {session.pathway.map((step, index) => {
-          const service = serviceById(step.serviceId);
-          if (!service) return null;
-          return (
-            <li key={step.serviceId} className="rounded-card bg-paper p-4 shadow-card">
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-                Step {index + 1} · {NEED_COPY[step.needId].short}
-              </p>
-              <h3 className="mt-1 text-lg font-semibold">{service.name}</h3>
-              <p className="mt-1 text-sm text-muted">{service.summary}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Link
-                  href={`/bookings/new?service=${service.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-sm font-semibold text-paper"
-                >
-                  Book appointment
-                </Link>
-                <Link
-                  href={`/services/${service.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line/30 px-4 text-sm font-semibold"
-                >
-                  View this step
-                </Link>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <Link href="/help" className="block text-center text-sm font-medium text-brand">
-        I need a person to help me
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-8 text-center sm:px-6 sm:py-10 md:max-w-xl md:py-12">
+      <LinkMark />
+      <p className="mt-6 text-sm font-medium text-muted">
+        Lincolnshire Inclusion &amp; Navigation Network
+      </p>
+      <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+        LINK
+      </h1>
+      <p className="mt-2 text-base text-ink sm:text-lg md:text-xl">
+        From need to opportunity.
+      </p>
+      <p className="mt-3 max-w-md leading-relaxed text-muted sm:max-w-lg">
+        {hasPathway
+          ? "Your pathway is ready. Continue to your next step, or start again."
+          : "We help you find local support, services and opportunities."}
+      </p>
+      <Link
+        href={hasPathway ? "/pathway/plan" : "/who"}
+        className="mt-8 flex min-h-target w-full items-center justify-center rounded-full bg-brand px-6 font-medium text-paper"
+      >
+        Continue your pathway
       </Link>
-      <Link href="/follow-up" className="block text-center text-sm text-muted">
-        Did you get the help you needed?
-      </Link>
+      <button
+        type="button"
+        className="mt-4 min-h-target px-4 py-3 text-sm font-medium text-brand"
+        onClick={() => {
+          resetResident();
+          router.push("/who");
+        }}
+      >
+        Start again
+      </button>
     </div>
   );
 }

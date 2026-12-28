@@ -60,7 +60,7 @@ export function HomeActions() {
   return (
     <>
       <Link
-        href={hasPathway ? "/pathway" : "/who"}
+        href={hasPathway ? "/pathway/plan" : "/who"}
         className="mt-8 flex min-h-target w-full items-center justify-center rounded-full bg-brand px-6 font-medium text-paper"
       >
         Continue your pathway

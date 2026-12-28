@@ -17,6 +17,8 @@ const TABS = [
 function titleFor(pathname: string) {
   if (pathname === "/") return "Home";
   if (pathname.startsWith("/services/")) return "Opportunity";
+  if (pathname.startsWith("/pathway/plan")) return "Your pathway";
+  if (pathname === "/pathway") return "Pathway";
   if (pathname.startsWith("/pathway")) return "Your pathway";
   if (pathname.startsWith("/messages/")) return "Message";
   if (pathname.startsWith("/messages")) return "Messages";
@@ -80,9 +82,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     pathname.startsWith("/login") || pathname.startsWith("/auth");
   const showChrome = !isAuthRoute;
   const isHome = pathname === "/";
+  const isPathwayHub = pathname === "/pathway";
   const isTabRoot = TABS.some((tab) => tab.href === pathname);
   const showAccountMenu = inApp;
-  const showTopBar = showChrome && !isHome;
+  const showTopBar = showChrome && !isHome && !isPathwayHub;
   const homeDashboard = isHome && inApp;
 
   return (
@@ -169,14 +172,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               className={
                 homeDashboard
                   ? "min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 xl:px-10"
-                  : isHome
+                  : isHome || isPathwayHub
                     ? "flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8 sm:px-6"
                     : "min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 xl:px-10"
               }
             >
               <div
                 className={
-                  isHome && !homeDashboard
+                  (isHome && !homeDashboard) || isPathwayHub
                     ? "w-full"
                     : mainColumnMaxClass(pathname)
                 }

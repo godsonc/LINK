@@ -112,7 +112,7 @@ export function HomeDashboard() {
         title: step.title,
         detail: step.detail,
         done: false,
-        href: step.serviceId ? `/services/${step.serviceId}` : "/pathway",
+        href: step.serviceId ? `/services/${step.serviceId}` : "/pathway/plan",
       });
     }
     for (const booking of activeBookings) {
@@ -216,7 +216,7 @@ export function HomeDashboard() {
               My pathway{" "}
               <span className="font-normal text-muted">({pathway.length})</span>
             </h2>
-            <Link href="/pathway" className="text-sm font-medium text-brand">
+            <Link href="/pathway/plan" className="text-sm font-medium text-brand">
               View all
             </Link>
           </div>
