@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "@/lib/auth-context";
 import {
   type ProfileConsent,
   type ProfileDetails,
@@ -8,25 +9,36 @@ import {
   type ProfilePreferences,
   type ProfileState,
   emptyProfile,
-  loadProfile,
+  loadProfileForAccount,
+  profileStorageKey,
   saveProfile,
 } from "@/lib/profile";
 
 export function useProfile() {
+  const { ready: authReady, user, isGuest } = useAuth();
   const [state, setState] = useState<ProfileState>(emptyProfile);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
+  const storageKey = profileStorageKey(user?.id, isGuest && !user);
 
   const reload = useCallback(() => {
+    if (!authReady) return;
     try {
-      setState(loadProfile());
+      setState(
+        loadProfileForAccount({
+          userId: user?.id,
+          email: user?.email,
+          fullName: user?.fullName,
+          isGuest,
+        }),
+      );
       setError(false);
     } catch {
       setError(true);
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [authReady, isGuest, user?.email, user?.fullName, user?.id]);
 
   useEffect(() => {
     reload();
@@ -34,37 +46,53 @@ export function useProfile() {
 
   useEffect(() => {
     function onStorage(event: StorageEvent) {
-      if (event.key === "link-profile") reload();
+      if (event.key === storageKey || event.key === "link-profile") reload();
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [reload]);
+  }, [reload, storageKey]);
 
-  function persist(next: ProfileState) {
-    saveProfile(next);
-    setState(next);
-  }
+  const persist = useCallback(
+    (next: ProfileState) => {
+      saveProfile(next, storageKey);
+      setState(next);
+    },
+    [storageKey],
+  );
 
-  function saveDetails(details: ProfileDetails) {
-    persist({ ...state, details });
-  }
+  const saveDetails = useCallback(
+    (details: ProfileDetails) => {
+      persist({ ...state, details });
+    },
+    [persist, state],
+  );
 
-  function savePreferences(preferences: ProfilePreferences) {
-    persist({ ...state, preferences });
-  }
+  const savePreferences = useCallback(
+    (preferences: ProfilePreferences) => {
+      persist({ ...state, preferences });
+    },
+    [persist, state],
+  );
 
-  function saveConsents(consents: ProfileConsent) {
-    persist({ ...state, consents });
-  }
+  const saveConsents = useCallback(
+    (consents: ProfileConsent) => {
+      persist({ ...state, consents });
+    },
+    [persist, state],
+  );
 
-  function saveDocuments(documents: ProfileDocument[]) {
-    persist({ ...state, documents });
-  }
+  const saveDocuments = useCallback(
+    (documents: ProfileDocument[]) => {
+      persist({ ...state, documents });
+    },
+    [persist, state],
+  );
 
   return {
-    ready,
+    ready: authReady && ready,
     error,
     reload,
+    storageKey,
     ...state,
     saveDetails,
     savePreferences,

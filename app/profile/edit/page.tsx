@@ -25,7 +25,7 @@ export default function EditProfilePage() {
   const form = draft ?? {
     ...profile.details,
     fullName: profile.details.fullName || user?.fullName || "",
-    email: profile.details.email || user?.email || "",
+    email: user?.email || profile.details.email || "",
   };
 
   function update(field: keyof ProfileDetails, value: string) {

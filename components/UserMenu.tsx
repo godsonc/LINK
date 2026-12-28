@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
+import { displayEmail, displayName } from "@/lib/profile";
 
 function initial(fullName: string | null, email: string | null) {
   const source = fullName?.trim() || email?.trim() || "";
@@ -13,14 +15,18 @@ function initial(fullName: string | null, email: string | null) {
 export function UserMenu() {
   const router = useRouter();
   const { user, isGuest, clearGuest, signOut } = useAuth();
+  const profile = useProfile();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const guestOnly = isGuest && !user;
-  const letter = guestOnly ? "G" : initial(user?.fullName ?? null, user?.email ?? null);
-  const label = guestOnly
-    ? "Guest"
-    : user?.fullName?.trim() || user?.email || "Account";
+  const label = displayName({
+    profileName: profile.details.fullName,
+    accountName: user?.fullName,
+    guest: guestOnly,
+  });
+  const email = displayEmail(profile.details.email, user?.email);
+  const letter = guestOnly ? "G" : initial(label === "Your profile" ? "" : label, email);
 
   useEffect(() => {
     function onPointerDown(event: MouseEvent) {
@@ -69,9 +75,14 @@ export function UserMenu() {
           role="menu"
           className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-line/15 bg-paper py-1 shadow-card"
         >
-          <p className="truncate px-4 py-2 text-sm text-muted">
-            {guestOnly ? "Guest · this device only" : label}
-          </p>
+          <div className="border-b border-line/10 px-4 py-2">
+            <p className="truncate text-sm font-medium">{label}</p>
+            {guestOnly ? (
+              <p className="truncate text-xs text-muted">This device only</p>
+            ) : email ? (
+              <p className="truncate text-xs text-muted">{email}</p>
+            ) : null}
+          </div>
           <Link
             role="menuitem"
             href="/profile"

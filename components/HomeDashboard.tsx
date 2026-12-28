@@ -9,6 +9,7 @@ import { useMessages } from "@/components/useMessages";
 import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
 import { serviceById } from "@/lib/catalog";
+import { displayName } from "@/lib/profile";
 import { useLink } from "@/lib/link-context";
 import { NEED_COPY } from "@/lib/needs";
 import { formatLongDate } from "@/lib/appointments";
@@ -62,10 +63,17 @@ export function HomeDashboard() {
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
 
+  const resolvedName = displayName({
+    profileName: profile.details.fullName,
+    accountName: user?.fullName,
+    guest: Boolean(isGuest && !user),
+  });
   const name =
-    firstName(profile.details.fullName) ||
-    firstName(user?.fullName) ||
-    (isGuest ? "guest" : null);
+    resolvedName === "Your profile"
+      ? null
+      : resolvedName === "Guest"
+        ? "guest"
+        : firstName(resolvedName);
   const activeBookings = bookings.filter((item) => item.status !== "cancelled");
   const pathway = session.pathway;
   const visibleSteps = pathway.slice(courseIndex, courseIndex + 2);

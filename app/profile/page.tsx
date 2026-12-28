@@ -11,6 +11,7 @@ import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
 import { buildActivityFeed } from "@/lib/activity-feed";
 import { createClient } from "@/lib/supabase/client";
+import { displayEmail, displayLocation, displayName } from "@/lib/profile";
 import { useLink } from "@/lib/link-context";
 
 const SECTIONS = [
@@ -60,40 +61,67 @@ export default function ProfilePage() {
   const { ready: linkReady, session } = useLink();
   const [memberSince, setMemberSince] = useState<string | null>(null);
   const [emailVerified, setEmailVerified] = useState(false);
+  const [accountName, setAccountName] = useState<string | null>(null);
   const seeded = useRef(false);
   const ready =
     authReady && profile.ready && bookingsReady && messagesReady && linkReady;
 
   useEffect(() => {
-    if (!user || !profile.ready || seeded.current) return;
-    if (!profile.details.fullName && !profile.details.email) {
-      profile.saveDetails({
-        ...profile.details,
-        fullName: user.fullName || "",
-        email: user.email || "",
-      });
-      seeded.current = true;
-    }
-  }, [user, profile.ready, profile.details, profile.saveDetails]);
+    seeded.current = false;
+    setAccountName(user?.fullName ?? null);
+  }, [user?.id, user?.fullName]);
 
   useEffect(() => {
     if (!user) {
       setEmailVerified(false);
+      setMemberSince(null);
       return;
     }
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => {
-      setEmailVerified(Boolean(data.user?.email_confirmed_at));
+    void Promise.all([
+      supabase.auth.getUser(),
+      supabase
+        .from("profiles")
+        .select("full_name, created_at")
+        .eq("id", user.id)
+        .maybeSingle(),
+    ]).then(([authRes, profileRes]) => {
+      setEmailVerified(Boolean(authRes.data.user?.email_confirmed_at));
+      const created =
+        profileRes.data?.created_at || authRes.data.user?.created_at || null;
+      if (created) setMemberSince(created);
+      const dbName =
+        typeof profileRes.data?.full_name === "string"
+          ? profileRes.data.full_name.trim()
+          : "";
+      if (dbName) setAccountName(dbName);
     });
-    supabase
-      .from("profiles")
-      .select("created_at")
-      .eq("id", user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (data?.created_at) setMemberSince(data.created_at);
-      });
   }, [user]);
+
+  useEffect(() => {
+    if (!user || !profile.ready || seeded.current) return;
+    const fullName =
+      profile.details.fullName.trim() ||
+      accountName?.trim() ||
+      user.fullName?.trim() ||
+      "";
+    const email = user.email?.trim() || profile.details.email.trim();
+    if (
+      fullName === profile.details.fullName &&
+      email === profile.details.email
+    ) {
+      if (fullName || email) seeded.current = true;
+      return;
+    }
+    profile.saveDetails({ ...profile.details, fullName, email });
+    seeded.current = true;
+  }, [
+    accountName,
+    profile.details,
+    profile.ready,
+    profile.saveDetails,
+    user,
+  ]);
 
   const activity = useMemo(
     () =>
@@ -129,16 +157,13 @@ export default function ProfilePage() {
   }
 
   const guestOnly = isGuest && !user;
-  const name =
-    profile.details.fullName.trim() ||
-    user?.fullName?.trim() ||
-    (guestOnly ? "Guest" : "Your profile");
-  const email = profile.details.email.trim() || user?.email || "";
-  const phone = profile.details.phone.trim();
-  const location =
-    profile.details.address.trim() ||
-    session.answers.postcode?.trim() ||
-    "";
+  const name = displayName({
+    profileName: profile.details.fullName,
+    accountName: accountName || user?.fullName,
+    guest: guestOnly,
+  });
+  const email = displayEmail(profile.details.email, user?.email);
+  const location = displayLocation(profile.details.address);
   const letter = name.charAt(0).toUpperCase();
   const bookings = items.filter((item) => item.status !== "cancelled").length;
   const saved = session.pathway.length;
@@ -149,37 +174,40 @@ export default function ProfilePage() {
     <div className="space-y-5">
       <ProfileFlashToast />
       {guestOnly ? <GuestBanner /> : null}
-      <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         {avatar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={avatar}
             alt=""
-            className="h-16 w-16 rounded-full object-cover"
+            className="h-[4.5rem] w-[4.5rem] shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-2xl font-semibold text-paper">
+          <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-full bg-brand text-2xl font-semibold text-paper">
             {letter || "?"}
           </span>
         )}
-        <div className="min-w-0">
-          <h2 className="text-2xl font-semibold">{name}</h2>
-          {email ? <p className="truncate text-sm text-muted">{email}</p> : null}
-          {phone ? <p className="text-sm text-muted">{phone}</p> : null}
-          {location ? <p className="text-sm text-muted">{location}</p> : null}
-          <div className="mt-1 flex flex-wrap gap-2">
+        <div className="min-w-0 pt-0.5">
+          <h2 className="text-2xl font-semibold leading-tight text-ink">{name}</h2>
+          {email ? (
+            <p className="mt-1 truncate text-[15px] text-muted">{email}</p>
+          ) : null}
+          {location ? (
+            <p className="mt-0.5 text-[15px] text-muted">{location}</p>
+          ) : null}
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
             {guestOnly ? (
-              <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand">
+              <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-medium text-brand">
                 Guest · this device
               </span>
             ) : null}
             {emailVerified ? (
-              <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success">
+              <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-medium text-success">
                 Email verified
               </span>
             ) : null}
             {memberSince ? (
-              <span className="text-xs text-muted">
+              <span className="text-sm text-muted">
                 Member since{" "}
                 {new Date(memberSince).toLocaleDateString("en-GB", {
                   month: "long",

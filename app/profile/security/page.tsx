@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { PasswordHints } from "@/components/auth/PasswordHints";
 import { useAuth } from "@/lib/auth-context";
 import { checkPassword, friendlyAuthError, isPasswordValid } from "@/lib/auth";
-import { clearProfile } from "@/lib/profile";
+import { clearProfile, profileStorageKey } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/client";
 
 export default function SecurityPage() {
@@ -48,6 +48,8 @@ export default function SecurityPage() {
     window.localStorage.removeItem("link-session");
     window.localStorage.removeItem("link-guest");
     clearProfile();
+    clearProfile(profileStorageKey(user?.id));
+    clearProfile(profileStorageKey(null, true));
     await signOut();
     router.push("/login");
     router.refresh();
