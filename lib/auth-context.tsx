@@ -74,7 +74,13 @@ export function AuthProvider({
     });
 
     supabase.auth.getSession().then(({ data }) => {
-      setUser(fromSessionUser(data.session?.user ?? null));
+      const nextUser = fromSessionUser(data.session?.user ?? null);
+      setUser(nextUser);
+      if (nextUser) {
+        writeGuestFlag(false);
+        setIsGuest(false);
+        writeLastActivity();
+      }
       setReady(true);
     });
 

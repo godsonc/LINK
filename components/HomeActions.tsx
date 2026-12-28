@@ -1,22 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { loadSession } from "@/lib/store";
+import { useLink } from "@/lib/link-context";
 
 export function HomeActions() {
+  const router = useRouter();
   const { ready, user, isGuest } = useAuth();
-  const [hasPathway, setHasPathway] = useState(false);
-  const [sessionReady, setSessionReady] = useState(false);
-
-  useEffect(() => {
-    const session = loadSession();
-    setHasPathway(session.pathway.length > 0);
-    setSessionReady(true);
-  }, []);
-
+  const { ready: sessionReady, session, resetResident } = useLink();
   const signedIn = Boolean(user) || isGuest;
+  const hasPathway = session.pathway.length > 0;
 
   if (!ready || !sessionReady) {
     return <div className="mt-8 min-h-target" aria-hidden />;
@@ -58,45 +52,26 @@ export function HomeActions() {
     );
   }
 
-  if (hasPathway) {
-    return (
-      <>
-        <Link
-          href="/pathway"
-          className="mt-8 flex min-h-target w-full items-center justify-center rounded-full bg-brand px-6 font-medium text-paper"
-        >
-          Continue your pathway
-        </Link>
-        <Link
-          href="/who"
-          className="mt-4 min-h-target px-4 py-3 text-sm font-medium text-brand"
-        >
-          Start again
-        </Link>
-      </>
-    );
+  function startAgain() {
+    resetResident();
+    router.push("/who");
   }
 
   return (
     <>
       <Link
-        href="/who"
+        href={hasPathway ? "/pathway/plan" : "/who"}
         className="mt-8 flex min-h-target w-full items-center justify-center rounded-full bg-brand px-6 font-medium text-paper"
       >
-        Get started
+        Continue your pathway
       </Link>
-      <Link
-        href="/login/sign-in"
-        className="mt-5 min-h-target px-4 py-3 font-medium text-muted"
+      <button
+        type="button"
+        className="mt-4 min-h-target px-4 py-3 text-sm font-medium text-brand"
+        onClick={startAgain}
       >
-        I already have an account
-      </Link>
-      <Link
-        href="/login/guest"
-        className="min-h-target px-4 py-3 text-sm font-medium text-brand"
-      >
-        Continue as guest
-      </Link>
+        Start again
+      </button>
     </>
   );
 }

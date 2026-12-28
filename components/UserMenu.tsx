@@ -89,14 +89,24 @@ export function UserMenu() {
             Settings
           </Link>
           {guestOnly ? (
-            <Link
-              role="menuitem"
-              href="/login/sign-up"
-              className="block px-4 py-2.5 text-sm font-medium text-brand hover:bg-field"
-              onClick={() => setOpen(false)}
-            >
-              Create account
-            </Link>
+            <>
+              <Link
+                role="menuitem"
+                href="/login/sign-in"
+                className="block px-4 py-2.5 text-sm font-medium text-brand hover:bg-field"
+                onClick={() => setOpen(false)}
+              >
+                Login
+              </Link>
+              <Link
+                role="menuitem"
+                href="/login/sign-up"
+                className="block px-4 py-2.5 text-sm font-medium hover:bg-field"
+                onClick={() => setOpen(false)}
+              >
+                Create account
+              </Link>
+            </>
           ) : null}
           <button
             type="button"

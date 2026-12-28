@@ -73,7 +73,7 @@ export default function DiscoverPage() {
     const fromPostcode = localityFromPostcode(session.answers.postcode ?? "");
     const locality = fromPostcode ?? hinted ?? session.locality;
     const needsSafety = findPathway(draft, locality);
-    if (!needsSafety) router.push("/pathway");
+    if (!needsSafety) router.push("/pathway/plan");
   }
 
   return (
