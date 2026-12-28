@@ -13,8 +13,9 @@ export function GuestBanner({ className = "" }: { className?: string }) {
     >
       <p className="font-medium">You’re browsing as a guest</p>
       <p className="mt-1 text-muted">
-        Your pathway and bookings stay on this device. Create a free account to
-        save your name and pick up on another device.
+        Your pathway and bookings stay on this device until you create an
+        account. Then they are kept with your login so you can pick up on another
+        device.
       </p>
       <Link
         href="/login/sign-up"

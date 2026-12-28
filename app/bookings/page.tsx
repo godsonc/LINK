@@ -8,10 +8,12 @@ import {
 } from "@/lib/appointments";
 import { useAppointments } from "@/components/useAppointments";
 import { useProfile } from "@/components/useProfile";
+import { useAuth } from "@/lib/auth-context";
 
 export default function BookingsPage() {
   const { ready, items } = useAppointments();
   const profile = useProfile();
+  const { user } = useAuth();
   const active = items.filter((item) => item.status !== "cancelled");
   const reminders = profile.consents.reminders
     ? active
@@ -23,7 +25,10 @@ export default function BookingsPage() {
     <div className="space-y-4">
       <p className="text-muted">
         In person, phone, video, or a community visit. Times shown are example
-        slots for the demo services and stay on this device.
+        slots for the demo services.
+        {user
+          ? " Bookings are saved with your account."
+          : " Bookings stay on this device until you log in."}
       </p>
       {reminders.map((reminder) => (
         <p key={reminder} className="rounded-card bg-brand/10 p-4 text-sm font-medium">

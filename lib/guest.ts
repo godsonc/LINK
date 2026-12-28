@@ -21,7 +21,7 @@ export const GUEST_BENEFITS = [
 ] as const;
 
 export const GUEST_LIMITS = [
-  "Nothing is synced to other phones or browsers",
-  "Messages from bookings and navigator requests stay on this device only",
-  "Create an account to keep your name on your profile",
+  "Nothing is synced to other phones or browsers while you are a guest",
+  "Messages from bookings and navigator requests stay on this device until you log in",
+  "Create an account to keep your pathway, bookings and messages with your login",
 ] as const;

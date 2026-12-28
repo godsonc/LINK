@@ -33,11 +33,13 @@ LINK does not replace social workers, statutory assessments, medical diagnosis, 
 
 ## Guest access
 
-From the welcome screen or `/login`, choose **Continue as guest** to use LINK without signing in. Pathway, bookings, profile, documents and messages stay on this device until you create an account. Sign up prefills name and email from your local profile when available.
+From the welcome screen or `/login`, choose **Continue as guest** to use LINK without creating an account. Pathway, bookings, profile, documents and messages stay on this device until you create an account. The create-account form starts empty (it does not prefill name or email from local profile data).
 
 ## Data
 
-Auth uses Supabase. Guest mode, pathways, bookings, messages, profile and the admin board use `localStorage` on this device for the MVP demo. Production would persist these in PostgreSQL with proper retention.
+Auth uses Supabase. When you are **logged in**, your pathway, bookings and in-app messages are stored in Postgres (see `supabase/migrations/20261228143447_resident_data.sql`) as well as cached on this device. Guest mode, profile details, documents and the admin board still use `localStorage` for the MVP demo.
+
+Apply the resident-data migration in the Supabase SQL editor (or `supabase db push`) so signed-in sync can run.
 
 ## Supabase
 

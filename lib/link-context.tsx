@@ -11,7 +11,13 @@ import { SERVICES } from "./catalog";
 import { classifyStory } from "./classify";
 import { buildNextSteps, buildPathway, rankServices } from "./match";
 import { refineNeeds } from "./questions";
+import { useAuth } from "./auth-context";
 import { appendMessage } from "./messages";
+import {
+  pullResidentSession,
+  pushResidentSession,
+  sessionHasWork,
+} from "./resident-cloud";
 import {
   emptyBoard,
   emptySession,
@@ -65,19 +71,52 @@ type LinkContextValue = {
 const LinkContext = createContext<LinkContextValue | null>(null);
 
 export function LinkProvider({ children }: { children: React.ReactNode }) {
+  const { ready: authReady, user } = useAuth();
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<SessionState>(emptySession());
   const [board, setBoard] = useState<BoardState>(emptyBoard());
 
   useEffect(() => {
-    setSession(loadSession());
-    setBoard(loadBoard());
-    setReady(true);
-  }, []);
+    if (!authReady) return;
+    let cancelled = false;
+
+    async function load() {
+      const local = loadSession();
+      setBoard(loadBoard());
+      if (!cancelled) setSession(local);
+
+      if (user) {
+        const remote = await pullResidentSession();
+        if (cancelled) return;
+        if (remote.kind === "ok") {
+          setSession(remote.session);
+          saveSession(remote.session);
+        } else if (remote.kind === "missing" && sessionHasWork(local)) {
+          await pushResidentSession(local);
+        }
+      }
+
+      if (!cancelled) setReady(true);
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user]);
 
   useEffect(() => {
-    if (ready) saveSession(session);
+    if (!ready) return;
+    saveSession(session);
   }, [ready, session]);
+
+  useEffect(() => {
+    if (!ready || !user) return;
+    const timer = window.setTimeout(() => {
+      void pushResidentSession(session);
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [ready, session, user]);
 
   useEffect(() => {
     if (ready) saveBoard(board);
@@ -211,7 +250,7 @@ export function LinkProvider({ children }: { children: React.ReactNode }) {
         appendMessage({
           from: referral.serviceName,
           preview: "We received your referral request.",
-          body: `${contactName}, someone from ${referral.serviceName} may contact you at ${contactPhone}. This stays on this device in the demo.`,
+          body: `${contactName}, someone from ${referral.serviceName} may contact you at ${contactPhone}. This is an in-app message in the demo.`,
         });
       },
       requestNavigator({ reason, preferredContact }) {

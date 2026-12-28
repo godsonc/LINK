@@ -14,7 +14,8 @@ export default function SavedPage() {
     <div className="space-y-4">
       <div>
         <p className="text-muted">
-          Options from your current pathway stay here on this device.
+          Options from your current pathway stay here. Log in to keep them with
+          your account.
         </p>
       </div>
       {items.length === 0 ? (

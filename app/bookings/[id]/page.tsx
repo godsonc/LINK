@@ -94,7 +94,7 @@ export default function BookingDetailPage() {
         <section className="space-y-3 rounded-card bg-paper p-4 shadow-card">
           <h2 className="text-lg font-semibold">Cancel this appointment?</h2>
           <p className="text-sm text-muted">
-            You can book again later. This only updates the copy saved on this device.
+            You can book again later. This updates the booking saved in LINK.
           </p>
           <button
             type="button"

@@ -12,7 +12,7 @@ export default function GuestPage() {
   return (
     <AuthCard
       title="Continue as guest?"
-      subtitle="Explore LINK without an account. Your pathway and bookings stay on this device only."
+      subtitle="Explore LINK without an account. Your pathway and bookings stay on this device until you create an account."
     >
       <div className="space-y-4">
         <div>

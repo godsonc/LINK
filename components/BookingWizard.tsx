@@ -432,7 +432,7 @@ export function BookingWizard() {
         <section className="space-y-4 rounded-card bg-paper p-5 shadow-card">
           <h2 className="text-xl font-semibold">Something went wrong</h2>
           <p className="text-muted">
-            We couldn’t save this booking on this device. Nothing has been confirmed.
+            We couldn’t save this booking. Nothing has been confirmed.
           </p>
           <button
             type="button"
@@ -462,7 +462,9 @@ export function BookingWizard() {
           <p className="text-muted">
             {saved.status === "waitlist"
               ? "We’ll keep your request with this booking."
-              : "Your appointment has been saved on this device."}
+              : user
+                ? "Your appointment has been saved with your account."
+                : "Your appointment has been saved on this device."}
           </p>
           <p className="rounded-card bg-paper p-4 text-left shadow-card">
             <span className="block text-sm text-muted">Reference</span>
