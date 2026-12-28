@@ -4,9 +4,10 @@ export default function PrivacyPage() {
       <h1 className="text-4xl font-semibold">Privacy and data minimisation</h1>
       <p>
         LINK collects the minimum needed to match you with verified local
-        support. This MVP stores your story, answers, referrals and follow-up on
-        this device only. It does not sell personal data and is not an
-        advertising product.
+        support. As a guest, this MVP stores your story, answers, referrals and
+        follow-up on this device only. When you log in, your pathway, bookings
+        and in-app messages are also stored with your account. It does not sell
+        personal data and is not an advertising product.
       </p>
       <p>
         Sensitive information is not asked “just in case”. Eligibility language

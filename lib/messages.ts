@@ -1,3 +1,4 @@
+import { pushMessages } from "./resident-cloud";
 import { newId } from "./store";
 
 export type MessageThread = {
@@ -21,9 +22,14 @@ export function loadMessages(): MessageThread[] {
   }
 }
 
-export function saveMessages(threads: MessageThread[]) {
+export function applyMessagesLocal(threads: MessageThread[]) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(threads));
   window.dispatchEvent(new Event(MESSAGES_CHANGE_EVENT));
+}
+
+export function saveMessages(threads: MessageThread[]) {
+  applyMessagesLocal(threads);
+  void pushMessages(threads);
 }
 
 export function appendMessage(input: {

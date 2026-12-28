@@ -17,7 +17,7 @@ const TOPICS = [
   {
     question: "How is my data used?",
     href: "/privacy",
-    detail: "What stays on this device, and what login stores.",
+    detail: "What stays on this device as a guest, and what login stores.",
   },
   {
     question: "I need help with my account",

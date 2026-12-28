@@ -5,6 +5,7 @@ import { useAppointments } from "@/components/useAppointments";
 import { useMessages } from "@/components/useMessages";
 import { useProfile } from "@/components/useProfile";
 import { buildActivityFeed } from "@/lib/activity-feed";
+import { useAuth } from "@/lib/auth-context";
 import { useLink } from "@/lib/link-context";
 
 export default function ActivityPage() {
@@ -12,6 +13,7 @@ export default function ActivityPage() {
   const { ready, items } = useAppointments();
   const { ready: messagesReady, items: messages } = useMessages();
   const { session } = useLink();
+  const { user } = useAuth();
   const bookings = items.filter((item) => item.status !== "cancelled");
   const saved = session.pathway.length;
   const feed = buildActivityFeed({
@@ -25,7 +27,11 @@ export default function ActivityPage() {
 
   return (
     <div className="space-y-4">
-      <p className="text-muted">Bookings, messages and saved opportunities on this device.</p>
+      <p className="text-muted">
+        {user
+          ? "Bookings, messages and saved opportunities on your account."
+          : "Bookings, messages and saved opportunities on this device."}
+      </p>
       <ul className="overflow-hidden rounded-card bg-paper shadow-card">
         <Row href="/bookings" label="Bookings" value={String(bookings.length)} />
         <Row href="/messages" label="Messages" value={String(messages.length)} />

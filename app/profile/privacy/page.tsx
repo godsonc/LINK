@@ -33,8 +33,8 @@ export default function ProfilePrivacyPage() {
   return (
     <div className="space-y-4">
       <p className="text-muted">
-        Your information stays on this device unless you log in, when your name
-        is also stored on your account.
+        Guest details stay on this device. When you log in, your name, pathway,
+        bookings and messages are stored with your account.
       </p>
       <label className="flex min-h-target items-start gap-3 rounded-card bg-paper p-4 shadow-card">
         <input

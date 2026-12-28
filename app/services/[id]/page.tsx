@@ -90,7 +90,7 @@ export default function ServicePage() {
         </p>
         {sent ? (
           <p className="mt-4 text-sm font-medium">
-            Referral requested. Check Messages for confirmation on this device.
+            Referral requested. Check Messages for confirmation.
           </p>
         ) : (
           <form

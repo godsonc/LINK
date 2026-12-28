@@ -33,7 +33,10 @@ export default function MessagesPage() {
     <div className="space-y-4">
       <GuestBanner />
       <p className="text-sm text-muted">
-        Messages from bookings, referrals and navigator requests on this device.
+        Messages from bookings, referrals and navigator requests.
+        {user
+          ? " They are saved with your account."
+          : " They stay on this device until you log in."}{" "}
         Nothing is sent to a real inbox in this demo.
       </p>
       {items.length === 0 ? (

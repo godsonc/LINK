@@ -12,8 +12,8 @@ export default function FollowUpPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="text-4xl font-semibold">Did you get the help you needed?</h1>
       <p className="text-lg text-muted">
-        LINK measures successful connections, not just page visits. Your answer
-        stays on this device in the MVP demo.
+        LINK measures successful connections, not just page visits. When you are
+        logged in, this answer is saved with your pathway.
       </p>
       {session.followUp ? (
         <p className="rounded-3xl bg-success/15 p-6">
