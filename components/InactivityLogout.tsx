@@ -27,6 +27,7 @@ export function InactivityLogout() {
       pathname.startsWith("/login") || pathname.startsWith("/auth");
 
     if (!hasSession || isAuthRoute) {
+      loggingOutRef.current = false;
       if (timerRef.current) clearTimeout(timerRef.current);
       return;
     }

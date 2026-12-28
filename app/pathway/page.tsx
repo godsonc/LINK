@@ -17,7 +17,7 @@ export default function PathwayPage() {
           Tell us what you need and we will suggest local options.
         </p>
         <Link
-          href="/discover"
+          href="/who"
           className="inline-flex min-h-target items-center rounded-full bg-brand px-5 font-semibold text-paper"
         >
           Find my pathway

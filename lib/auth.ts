@@ -30,8 +30,11 @@ export function isPasswordValid(password: string) {
 
 export function friendlyAuthError(message: string) {
   const lower = message.toLowerCase();
-  if (lower.includes("invalid login")) {
+  if (lower.includes("invalid login") || lower.includes("invalid credentials")) {
     return "That email or password is not quite right. Please try again.";
+  }
+  if (lower.includes("email not confirmed") || lower.includes("not confirmed")) {
+    return "Please confirm your email from the link we sent, then try logging in again.";
   }
   if (lower.includes("already registered")) {
     return "An account with this email already exists. Log in instead.";

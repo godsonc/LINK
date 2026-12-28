@@ -6,8 +6,16 @@ import { useAuth } from "@/lib/auth-context";
 
 export default function WelcomeBackPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { ready, user } = useAuth();
   const name = user?.fullName?.split(" ")[0] ?? "there";
+
+  if (!ready) {
+    return (
+      <AuthCard title="Welcome back!" subtitle="Checking your login…">
+        <p className="text-muted">Just a moment.</p>
+      </AuthCard>
+    );
+  }
 
   return (
     <AuthCard

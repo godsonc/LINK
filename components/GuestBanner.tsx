@@ -17,12 +17,20 @@ export function GuestBanner({ className = "" }: { className?: string }) {
         account. Then they are kept with your login so you can pick up on another
         device.
       </p>
-      <Link
-        href="/login/sign-up"
-        className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-sm font-semibold text-paper"
-      >
-        Create account
-      </Link>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link
+          href="/login/sign-in"
+          className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-sm font-semibold text-paper"
+        >
+          Login
+        </Link>
+        <Link
+          href="/login/sign-up"
+          className="inline-flex min-h-11 items-center rounded-full border border-line/30 bg-paper px-4 text-sm font-semibold"
+        >
+          Create account
+        </Link>
+      </div>
     </aside>
   );
 }

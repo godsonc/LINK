@@ -25,25 +25,45 @@ function SignInForm() {
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
-    if (!email.includes("@")) nextErrors.email = "Please enter a valid email address.";
+    const trimmed = email.trim();
+    if (!trimmed) nextErrors.email = "Please enter your email address.";
     if (!password) nextErrors.password = "Please enter your password.";
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
-    setBusy(true);
-    setError("");
-    const supabase = createClient();
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    setBusy(false);
-    if (signInError) {
-      setError(friendlyAuthError(signInError.message));
+    if (!trimmed.includes("@") && /[0-9]/.test(trimmed)) {
+      router.push("/login/phone");
       return;
     }
-    router.push("/login/welcome-back");
-    router.refresh();
+    if (!trimmed.includes("@")) {
+      nextErrors.email = "Please enter a valid email address.";
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    try {
+      const supabase = createClient();
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: trimmed,
+        password,
+      });
+      if (signInError) {
+        setError(friendlyAuthError(signInError.message));
+        return;
+      }
+      router.push("/login/welcome-back");
+      router.refresh();
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? friendlyAuthError(caught.message)
+          : "Could not log in. Please try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function oauth(provider: "google" | "apple") {
