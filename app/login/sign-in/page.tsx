@@ -69,14 +69,26 @@ function SignInForm() {
   async function oauth(provider: "google" | "apple") {
     setBusy(true);
     setError("");
-    const supabase = createClient();
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo: `${getSiteUrl()}/auth/callback?next=/login/welcome-back` },
-    });
-    if (oauthError) {
+    try {
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: `${getSiteUrl()}/auth/callback?next=/login/welcome-back` },
+      });
+      if (oauthError) {
+        setError(
+          friendlyAuthError(oauthError.message) ||
+            `${provider === "google" ? "Google" : "Apple"} login is not available yet. Use your email and password.`,
+        );
+      }
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? friendlyAuthError(caught.message)
+          : `${provider === "google" ? "Google" : "Apple"} login is not available yet. Use your email and password.`,
+      );
+    } finally {
       setBusy(false);
-      setError(friendlyAuthError(oauthError.message));
     }
   }
 

@@ -11,7 +11,7 @@ import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
 import { buildActivityFeed } from "@/lib/activity-feed";
 import { createClient } from "@/lib/supabase/client";
-import { displayEmail, displayLocation, displayName } from "@/lib/profile";
+import { displayEmail, displayLocation, displayName } from "@/lib/identity-display";
 import { useLink } from "@/lib/link-context";
 
 const SECTIONS = [

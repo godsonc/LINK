@@ -9,7 +9,7 @@ import { useMessages } from "@/components/useMessages";
 import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
 import { serviceById } from "@/lib/catalog";
-import { displayName } from "@/lib/profile";
+import { displayName } from "@/lib/identity-display";
 import { useLink } from "@/lib/link-context";
 import { NEED_COPY } from "@/lib/needs";
 import { formatLongDate } from "@/lib/appointments";

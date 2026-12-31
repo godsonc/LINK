@@ -52,7 +52,13 @@ export function AuthProvider({
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    let supabase;
+    try {
+      supabase = createClient();
+    } catch {
+      setReady(true);
+      return;
+    }
     setIsGuest(readGuestFlag());
 
     function syncGuest() {

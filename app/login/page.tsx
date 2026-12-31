@@ -1,16 +1,14 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import {
   AuthCard,
   Banner,
-  PrimaryButton,
-  SecondaryButton,
   TextLink,
 } from "@/components/auth/ui";
 function GetStarted() {
-  const router = useRouter();
   const error = useSearchParams().get("error");
   return (
     <AuthCard
@@ -25,19 +23,24 @@ function GetStarted() {
     >
       <div className="space-y-3">
         {error ? <Banner tone="error" title={error} /> : null}
-        <PrimaryButton onClick={() => router.push("/login/sign-up")}>
+        <Link
+          href="/login/sign-up"
+          className="inline-flex min-h-target w-full items-center justify-center rounded-full bg-brand px-5 py-3 font-medium text-paper"
+        >
           Create account
-        </PrimaryButton>
-        <SecondaryButton onClick={() => router.push("/login/sign-in")}>
+        </Link>
+        <Link
+          href="/login/sign-in"
+          className="inline-flex min-h-target w-full items-center justify-center rounded-full border border-line/30 px-5 py-3 font-medium"
+        >
           Login
-        </SecondaryButton>
-        <button
-          type="button"
-          className="min-h-11 w-full py-3 text-sm font-medium text-muted"
-          onClick={() => router.push("/login/guest")}
+        </Link>
+        <Link
+          href="/login/guest"
+          className="inline-flex min-h-11 w-full items-center justify-center py-3 text-sm font-medium text-muted"
         >
           Continue as guest
-        </button>
+        </Link>
       </div>
     </AuthCard>
   );

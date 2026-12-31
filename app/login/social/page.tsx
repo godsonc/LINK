@@ -18,14 +18,23 @@ export default function SocialSignUpPage() {
   async function oauth(provider: "google" | "apple") {
     setBusy(true);
     setError("");
-    const supabase = createClient();
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo: `${getSiteUrl()}/auth/callback?next=/login/welcome` },
-    });
-    if (oauthError) {
+    try {
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: `${getSiteUrl()}/auth/callback?next=/login/welcome` },
+      });
+      if (oauthError) {
+        setError(friendlyAuthError(oauthError.message));
+      }
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? friendlyAuthError(caught.message)
+          : "That login method is not available yet. Use email instead.",
+      );
+    } finally {
       setBusy(false);
-      setError(friendlyAuthError(oauthError.message));
     }
   }
 

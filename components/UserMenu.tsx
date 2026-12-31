@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useProfile } from "@/components/useProfile";
 import { useAuth } from "@/lib/auth-context";
-import { displayEmail, displayName } from "@/lib/profile";
+import { displayEmail, displayName } from "@/lib/identity-display";
 
 function initial(fullName: string | null, email: string | null) {
   const source = fullName?.trim() || email?.trim() || "";

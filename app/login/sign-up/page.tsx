@@ -46,27 +46,41 @@ export default function SignUpPage() {
 
     setBusy(true);
     setError("");
-    const supabase = createClient();
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { full_name: fullName.trim() },
-        emailRedirectTo: `${getSiteUrl()}/auth/confirm?next=${encodeURIComponent(POST_SIGNUP_PATH)}`,
-      },
-    });
-    setBusy(false);
-    if (signUpError) {
-      setError(friendlyAuthError(signUpError.message));
-      return;
+    try {
+      const supabase = createClient();
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { full_name: fullName.trim() },
+          emailRedirectTo: `${getSiteUrl()}/auth/confirm?next=${encodeURIComponent(POST_SIGNUP_PATH)}`,
+        },
+      });
+      if (signUpError) {
+        setError(friendlyAuthError(signUpError.message));
+        return;
+      }
+      const identities = data.user?.identities ?? [];
+      if (data.user && identities.length === 0) {
+        setError("An account with this email already exists. Log in instead.");
+        return;
+      }
+      if (data.session) {
+        router.push(POST_SIGNUP_PATH);
+        router.refresh();
+        return;
+      }
+      sessionStorage.setItem("link-pending-email", email.trim());
+      router.push("/login/verify");
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? friendlyAuthError(caught.message)
+          : "Could not create your account. Please try again.",
+      );
+    } finally {
+      setBusy(false);
     }
-    if (data.session) {
-      router.push(POST_SIGNUP_PATH);
-      router.refresh();
-      return;
-    }
-    sessionStorage.setItem("link-pending-email", email.trim());
-    router.push("/login/verify");
   }
 
   return (
